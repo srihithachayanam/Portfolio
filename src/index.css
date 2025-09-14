@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design system for Srihitha's Portfolio - Soft, elegant, feminine aesthetic */
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 225 12% 15%;
+
+    /* Card and surface colors */
+    --card: 0 0% 100%;
+    --card-foreground: 225 12% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 12% 15%;
+
+    /* Primary pink theme */
+    --primary: 340 82% 52%;  /* #E91E63 */
+    --primary-light: 350 100% 88%; /* #FFC0CB */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary soft tones */
+    --secondary: 340 50% 96%;
+    --secondary-foreground: 340 82% 52%;
+
+    /* Muted colors */
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+
+    /* Accent colors */
+    --accent: 340 50% 96%;
+    --accent-foreground: 340 82% 52%;
+
+    /* Status colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs */
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 340 82% 52%;
+
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary-light)), hsl(var(--primary)));
+    --gradient-soft: linear-gradient(180deg, hsl(var(--background)), hsl(var(--secondary)));
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--secondary)) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(var(--primary) / 0.15);
+    --shadow-card: 0 8px 25px -8px hsl(var(--primary) / 0.1);
+    --shadow-hover: 0 12px 35px -8px hsl(var(--primary) / 0.2);
+
+    /* Spacing and sizing */
+    --radius: 1rem;
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 225 25% 8%;
+    --foreground: 240 5% 96%;
+
+    --card: 225 25% 10%;
+    --card-foreground: 240 5% 96%;
+
+    --popover: 225 25% 10%;
+    --popover-foreground: 240 5% 96%;
+
+    --primary: 340 82% 62%;
+    --primary-light: 350 100% 78%;
+    --primary-foreground: 225 25% 8%;
+
+    --secondary: 225 25% 12%;
+    --secondary-foreground: 340 82% 62%;
+
+    --muted: 225 25% 12%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 225 25% 12%;
+    --accent-foreground: 340 82% 62%;
+
+    --border: 225 25% 18%;
+    --input: 225 25% 18%;
+    --ring: 340 82% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-quicksand;
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/20 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/30;
+  }
+}
+
+@layer components {
+  /* Custom component styles */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-hover hover:-translate-y-2;
+  }
+
+  .nav-link {
+    @apply relative text-foreground/80 hover:text-primary transition-colors duration-300;
+  }
+
+  .nav-link::after {
+    @apply content-[''] absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-primary-light transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
